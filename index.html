@@ -140,25 +140,31 @@
               </p>
             </details>
           </article>
-          <article>
-            <small>Medical imaging · In progress</small>
+          <article id="evobayesmed">
+            <small>Medical imaging · Pilot completed</small>
             <h3>EvoBayesMed</h3>
-            <h4>What can a model learn from just 227 examples?</h4>
+            <h4>Where does a model lose confidence when it reconstructs an X-ray?</h4>
             <p>
-              When I checked the 112,120 X-rays in ChestX-ray14, I found only
-              227 images labeled hernia. Giving those images more weight still
-              leaves the model seeing the same examples. That’s what got me
-              interested in synthetic data.
+              I compared 12 neural architectures across 60 training runs on
+              NIH ChestX-ray14. With 45% of each image artificially masked,
+              a hybrid CNN and autoencoder reduced mean squared error in
+              the missing regions by 72.6% compared with the linear-weighted CNN.
             </p>
             <details>
-              <summary>My experiment plan</summary>
+              <summary>What surprised me</summary>
               <p>
-                First I want to see whether the image encoder preserves enough
-                information about rare conditions. Then I’ll compare
-                oversampling with a Bayesian Flow Network that generates new
-                feature vectors. I’ll evaluate on real patients held out from
-                training and track what happens to common conditions too.
+                I trained on 2,000 X-rays and assessed the models on 200 images
+                from separate patients. Fuzzy weighting lowered average error
+                along edges by 4.5% compared with linear weighting, but overall
+                error rose by 2.4%. The edge improvement varied across the five seeds.
               </p>
+              <p>
+                Even when calibrated prediction intervals covered about 90% of
+                pixel values overall, coverage at edges ranged from 54% to 77%.
+                I want to understand why. This pilot used synthetic noise and
+                masks. Whether the models preserve signs of disease remains open.
+              </p>
+              <p><a class="textlink" href="https://github.com/KYoussefAI/evobayesmed/blob/main/results/multiseed-pilot.md">Read the pilot results ↗</a></p>
             </details>
           </article>
         </div>
