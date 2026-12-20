@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const root = document.documentElement;
+
 const projects = [
   [
     "CardioScan",
@@ -110,29 +110,17 @@ const projects = [
     "Python · SQL · SQLite · Dimensional modeling",
   ],
 ];
-const theme = $("#theme");
-function setTheme(dark) {
-  root.classList.toggle("dark", dark);
-  theme.setAttribute(
-    "aria-label",
-    dark ? "Switch to light theme" : "Switch to dark theme",
-  );
-  theme.querySelector("svg").style.display = dark ? "none" : "block";
-  theme.style.fontSize = "22px";
-  if (!theme.lastElementChild.matches("span"))
-    theme.append(document.createElement("span"));
-  theme.lastElementChild.textContent = dark ? "☀" : "";
-  window.dispatchEvent(new Event("palette"));
+function localProject(index) {
+  const [name, category, repo, summary, method, result, tools] =
+    projects[index];
+  return [
+    tr(name),
+    tr(category),
+    repo,
+    ...(frMode() ? casesFR[repo] : [summary, method, result]),
+    tr(tools),
+  ];
 }
-try {
-  setTheme(localStorage.getItem("yk-theme") === "dark");
-} catch {}
-theme.onclick = () => {
-  setTheme(!root.classList.contains("dark"));
-  try {
-    localStorage.setItem("yk-theme", root.className);
-  } catch {}
-};
 const menu = $("#menu"),
   nav = $("#nav");
 function toggle(open) {
@@ -153,7 +141,7 @@ document.addEventListener("keydown", (e) => {
 const modal = $("dialog");
 function openProject(index) {
   const [name, category, repo, summary, method, result, tools] =
-    projects[index];
+    localProject(index);
   $("#detail").innerHTML =
     "<small>" +
     category +
@@ -167,7 +155,9 @@ function openProject(index) {
     tools +
     '</div><a class="btn solid" href="https://github.com/KYoussefAI/' +
     repo +
-    '">View on GitHub ↗</a>';
+    '">' +
+    tr("View on GitHub ↗") +
+    "</a>";
   modal.showModal();
   modal.scrollTop = 0;
 }
@@ -191,9 +181,11 @@ function render(filter) {
   const grid = $("#projects");
   grid.replaceChildren();
   more.hidden = filter !== "All";
-  more.textContent = expanded
-    ? "Show fewer projects ↑"
-    : "Show all " + projects.length + " projects ↓";
+  more.textContent = tr(
+    expanded
+      ? "Show fewer projects ↑"
+      : "Show all " + projects.length + " projects ↓",
+  );
   more.setAttribute("aria-expanded", expanded);
   const visible = order.filter((i) => {
     const category = projects[i][1];
@@ -210,7 +202,7 @@ function render(filter) {
   });
   if (!expanded && filter === "All") visible.length = 6;
   visible.forEach((i) => {
-    const [name, category, repo, summary] = projects[i];
+    const [name, category, repo, summary] = localProject(i);
     const card = document.createElement("button");
     card.className = "card";
     card.setAttribute("aria-haspopup", "dialog");
@@ -241,7 +233,8 @@ for (const name of [
   "Data engineering",
 ]) {
   const button = document.createElement("button");
-  button.textContent = name;
+  button.dataset.filter = name;
+  button.textContent = tr(name);
   button.setAttribute("aria-pressed", name === "All");
   button.onclick = () => {
     for (const b of $("#filters").children)
@@ -252,22 +245,26 @@ for (const name of [
   $("#filters").append(button);
 }
 window.addEventListener("palette", () =>
-  render($("#filters [aria-pressed=true]").textContent),
+  render($("#filters [aria-pressed=true]").dataset.filter),
 );
+window.addEventListener("languagechange", () => {
+  for (const b of $("#filters").children) b.textContent = tr(b.dataset.filter);
+  render($("#filters [aria-pressed=true]").dataset.filter);
+});
 $("#copy").onclick = async (e) => {
   const button = e.currentTarget,
     address = "youssefkhaloufi43@gmail.com";
   try {
     await navigator.clipboard.writeText(address);
-    button.textContent = "Copied";
-    setTimeout(() => (button.textContent = "Copy email"), 1800);
+    button.textContent = tr("Copied");
+    setTimeout(() => (button.textContent = tr("Copy email")), 1800);
   } catch {
-    window.prompt("Copy my email address", address);
+    window.prompt(tr("Copy my email address"), address);
   }
 };
 function draw(canvas, index) {
   const c = canvas.getContext("2d"),
-    color = getComputedStyle(root).getPropertyValue("--green");
+    color = getComputedStyle(document.documentElement).getPropertyValue("--green");
   c.scale(2, 2);
   c.fillStyle = c.strokeStyle = color;
   const line = (points, alpha = 1, w = 1) => {

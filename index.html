@@ -18,10 +18,13 @@
       content="From ECG classification to port logistics. Projects and research by Youssef Khaloufi, FST Tangier."
     />
     <link rel="canonical" href="https://kyoussefai.github.io/" />
+    <script defer src="fr.js"></script>
+    <script defer src="controls.js"></script>
     <link rel="icon" href="assets/favicon.svg?v=psi" />
     <link rel="stylesheet" href="portfolio.css?v=2" />
-    <script defer src="portfolio.js?v=2"></script>
-    <script defer src="sculpture.js"></script>
+    <script defer src="portfolio.js?v=3"></script>
+    <script defer src="sculpture.js?v=3"></script>
+    <link rel="stylesheet" href="controls.css" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -40,18 +43,21 @@
           ><a href="#background">Background</a><a href="#contact">Contact</a>
         </nav>
         <div class="tools">
-          <button id="theme" aria-label="Switch to dark theme">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="1.6"
-              fill="none"
+          <div class="preferences">
+            <button type="button" id="language" aria-label="Passer en français">
+              <span lang="en">EN</span><span lang="fr">FR</span>
+            </button>
+            <button
+              type="button"
+              id="theme"
+              aria-label="Pull or click for dark mode"
             >
-              <path d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z" />
-            </svg>
-          </button>
+              <span class="fixture" aria-hidden="true"
+                ><span class="wire"></span><span class="bulb"></span
+                ><span class="shade"></span><span class="chain"></span
+              ></span>
+            </button>
+          </div>
           <a class="btn small" href="cv.html">View CV ↗</a
           ><button
             id="menu"
@@ -143,12 +149,14 @@
           <article id="evobayesmed">
             <small>Medical imaging · Pilot completed</small>
             <h3>EvoBayesMed</h3>
-            <h4>Where does a model lose confidence when it reconstructs an X-ray?</h4>
+            <h4>
+              Where does a model lose confidence when it reconstructs an X-ray?
+            </h4>
             <p>
-              I compared 12 neural architectures across 60 training runs on
-              NIH ChestX-ray14. With 45% of each image artificially masked,
-              a hybrid CNN and autoencoder reduced mean squared error in
-              the missing regions by 72.6% compared with the linear-weighted CNN.
+              I compared 12 neural architectures across 60 training runs on NIH
+              ChestX-ray14. With 45% of each image artificially masked, a hybrid
+              CNN and autoencoder reduced mean squared error in the missing
+              regions by 72.6% compared with the linear-weighted CNN.
             </p>
             <details>
               <summary>What surprised me</summary>
@@ -156,15 +164,23 @@
                 I trained on 2,000 X-rays and assessed the models on 200 images
                 from separate patients. Fuzzy weighting lowered average error
                 along edges by 4.5% compared with linear weighting, but overall
-                error rose by 2.4%. The edge improvement varied across the five seeds.
+                error rose by 2.4%. The edge improvement varied across the five
+                seeds.
               </p>
               <p>
                 Even when calibrated prediction intervals covered about 90% of
                 pixel values overall, coverage at edges ranged from 54% to 77%.
                 I want to understand why. This pilot used synthetic noise and
-                masks. Whether the models preserve signs of disease remains open.
+                masks. Whether the models preserve signs of disease remains
+                open.
               </p>
-              <p><a class="textlink" href="https://github.com/KYoussefAI/evobayesmed/blob/main/results/multiseed-pilot.md">Read the pilot results ↗</a></p>
+              <p>
+                <a
+                  class="textlink"
+                  href="https://github.com/KYoussefAI/evobayesmed/blob/main/results/multiseed-pilot.md"
+                  >Read the pilot results ↗</a
+                >
+              </p>
             </details>
           </article>
         </div>

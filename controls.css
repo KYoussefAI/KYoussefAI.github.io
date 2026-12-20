@@ -1,0 +1,233 @@
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: none;
+  color: var(--ink, #142e28);
+}
+#language,
+#theme {
+  font:
+    600 12px Arial,
+    sans-serif;
+  color: inherit;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+#language {
+  height: 42px;
+  gap: 2px;
+}
+#language span {
+  padding: 7px 8px;
+  border-radius: 20px;
+}
+html:lang(fr) #language [lang="fr"],
+html:lang(en) #language [lang="en"] {
+  background: var(--green, #08634c);
+  color: var(--paper, #fafaf6);
+}
+#language:hover span {
+  box-shadow: 0 0 0 1px var(--line, #ccc);
+}
+#theme {
+  width: 46px;
+  height: 78px;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  align-items: flex-start;
+  overflow: visible;
+}
+.fixture {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 78px;
+  transform-origin: 50% 0;
+  animation: sway 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.wire,
+.bulb,
+.shade,
+.chain {
+  position: absolute;
+  display: block;
+}
+.wire {
+  width: 2px;
+  top: 0;
+  left: 21px;
+  height: 23px;
+  background: currentColor;
+}
+.wire:after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -3px;
+  width: 10px;
+  height: 8px;
+  background: #b78c47;
+  border-radius: 4px 4px 0 0;
+}
+.shade {
+  top: 22px;
+  left: 4px;
+  width: 36px;
+  height: 19px;
+  border-radius: 20px 20px 3px 3px;
+  background: linear-gradient(110deg, #07372e, #25735c 44%, #064637 76%);
+  border-bottom: 2px solid #dab56d;
+}
+.bulb {
+  width: 14px;
+  height: 14px;
+  background: #fff6be;
+  box-shadow: 0 6px 15px 6px #ffc84e77;
+  top: 34px;
+  left: 15px;
+  border-radius: 50%;
+  border: 1px solid #d69e46;
+}
+.chain {
+  top: 40px;
+  left: 32px;
+  width: 1.5px;
+  height: calc(22px + var(--pull, 0px));
+  background: #af894b;
+  transition: height 0.4s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.chain:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -3px;
+  width: 8px;
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #93622d, #e1b974, #a06934);
+}
+#theme:hover .chain {
+  --pull: 4px;
+}
+#theme.pulling {
+  cursor: grabbing;
+}
+#theme.pulling .chain {
+  --pull: inherit;
+  transition: none;
+}
+#theme.pulling .fixture {
+  animation-play-state: paused;
+}
+.dark .bulb {
+  background: #81968d;
+  box-shadow: none;
+  border-color: #becac2;
+}
+.dark .shade {
+  background: linear-gradient(115deg, #307d68, #91ddbb, #357863);
+}
+.resume nav {
+  margin-top: -32px;
+  gap: 12px;
+}
+.resume .preferences {
+  order: 1;
+}
+@media screen {
+  .dark .resume {
+    background: #101f1b;
+    color: #f4f6eb;
+    --ink: #f4f6eb;
+    --green: #91ddbb;
+    --paper: #101f1b;
+  }
+  .dark .resume a {
+    color: #91ddbb;
+  }
+  .dark .resume img {
+    filter: brightness(3) saturate(0.5);
+  }
+}
+@media (max-width: 1050px) {
+  .bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .tools,
+  .preferences {
+    gap: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .bar #theme {
+    height: 66px;
+  }
+  .bar .fixture {
+    scale: 0.85;
+    transform-origin: top center;
+  }
+  .bar .brand {
+    font-size: 18px;
+    gap: 10px;
+  }
+  .resume nav {
+    margin: 0 0 16px;
+  }
+  .resume .preferences {
+    order: -1;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: -32px;
+  }
+}
+@media (max-width: 640px) {
+  .bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .tools,
+  .preferences {
+    gap: 4px;
+  }
+  .tools .small {
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+  .bar #theme {
+    width: 40px;
+  }
+  #language span {
+    padding: 7px 6px;
+  }
+  .hero .actions a {
+    padding-inline: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fixture {
+    animation: none;
+  }
+  .chain {
+    transition: none;
+  }
+}

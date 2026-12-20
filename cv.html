@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Youssef Khaloufi | AI &amp; Data Science CV</title>
+    <script defer src="fr.js"></script>
+    <script defer src="controls.js"></script>
     <link rel="icon" href="assets/favicon.svg?v=psi" />
     <style>
       * {
@@ -84,9 +86,25 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="controls.css" />
   </head>
-  <body>
+  <body class="resume">
     <nav>
+      <div class="preferences">
+        <button type="button" id="language" aria-label="Passer en français">
+          <span lang="en">EN</span><span lang="fr">FR</span>
+        </button>
+        <button
+          type="button"
+          id="theme"
+          aria-label="Pull or click for dark mode"
+        >
+          <span class="fixture" aria-hidden="true"
+            ><span class="wire"></span><span class="bulb"></span
+            ><span class="shade"></span><span class="chain"></span
+          ></span>
+        </button>
+      </div>
       <a href="./">← Portfolio</a
       ><a href="assets/Youssef_Khaloufi_CV_Data_Engineering_2027.pdf"
         >Data engineering CV (PDF)</a
@@ -150,7 +168,10 @@
       demand.
     </p>
     <p>
-      <b><a href="https://github.com/KYoussefAI/evobayesmed">EvoBayesMed</a></b> · Compared 12 architectures over 60 training runs for chest X-ray reconstruction. With 45% synthetic masking, a hybrid CNN and autoencoder reduced masked-region MSE by 72.6% versus the linear-weighted CNN.
+      <b><a href="https://github.com/KYoussefAI/evobayesmed">EvoBayesMed</a></b>
+      · Compared 12 architectures over 60 training runs for chest X-ray
+      reconstruction. With 45% synthetic masking, a hybrid CNN and autoencoder
+      reduced masked-region MSE by 72.6% versus the linear-weighted CNN.
     </p>
     <h2>Skills &amp; languages</h2>
     <p>

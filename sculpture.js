@@ -42,7 +42,7 @@
         }
       }
     }
-    document.querySelector("#shapeName").textContent = names[form];
+    document.querySelector("#shapeName").textContent = tr(names[form]);
   }
   function draw() {
     const w = el.width,
@@ -98,7 +98,7 @@
     play.textContent = playing ? "Ⅱ" : "▷";
     play.setAttribute(
       "aria-label",
-      playing ? "Pause rotation" : "Start rotation",
+      tr(playing ? "Pause rotation" : "Start rotation"),
     );
     if (playing && visible && !document.hidden)
       animation = requestAnimationFrame(frame);
@@ -139,6 +139,11 @@
     tilt += e.key === "ArrowDown" ? 0.13 : e.key === "ArrowUp" ? -0.13 : 0;
     draw();
   };
+  window.addEventListener("languagechange", () => {
+    document.querySelector("#shapeName").textContent = tr(names[form]);
+    sync();
+    draw();
+  });
   build();
   resize();
   sync();
