@@ -1,31 +1,12 @@
-# Youssef Khaloufi
+# Youssef Khaloufi — Applied AI & Data Science
 
-**Data Engineering · Analytics Engineering · Data Platforms**
+[Portfolio](https://kyoussefai.github.io/) · [Printable CV](https://kyoussefai.github.io/cv.html)
 
-I design data pipelines and analytical systems with an emphasis on data quality, traceability, reproducibility, and clear metric definitions.
+Static GitHub Pages site. Serve the repository with `python -m http.server 8080` and open http://localhost:8080. No build step, API key, remote fonts or analytics required.
 
-**[Explore my portfolio](https://kyoussefai.github.io/)** · [LinkedIn](https://www.linkedin.com/in/khaloufi-youssef/) · [GitHub](https://github.com/KYoussefAI)
+- Edit the profile and research descriptions in index.html and update cv.html alongside them.
+- Project summaries, repository links, filters and canvas illustrations live in portfolio.js.
+- sculpture.js draws the interactive point cloud. It supports pointer rotation, arrow keys, pause, and reduced motion.
+- portfolio.css contains responsive layouts and theme variables. Older versioned styles and scripts are retained for historical compatibility and are not loaded.
 
-## Selected engineering work
-
-### [Mobility Control Tower](https://github.com/KYoussefAI/Mobility_Control_Tower)
-A public-transport data platform combining scheduled GTFS data with GTFS-Realtime observations. It preserves source history, validates and models data using Python and dbt, orchestrates pipelines with Airflow, and supports reliability analysis in DuckDB. Unobserved service is treated as *unknown* rather than incorrectly inferred as delayed or cancelled.
-
-### [Amazon Reviews Streaming Sentiment Pipeline](https://github.com/KYoussefAI/amazon-reviews-streaming-pipeline)
-A batch-and-streaming system for sentiment analysis, featuring Spark ML model evaluation, Kafka-based event flow, Spark Structured Streaming, MongoDB persistence, and an analytics interface.
-
-### [Job Data Pipeline — France](https://github.com/KYoussefAI/job-data-pipeline-france)
-An end-to-end pipeline collecting data-related job listings through the Adzuna API, preserving ingestion history, transforming records into Parquet, and serving PostgreSQL-backed analytics. The project examines the limitations of interpreting API-collected listings as complete historical market data.
-
-## What I focus on
-
-- Reliable batch and streaming pipelines
-- Data modeling, quality checks, and lineage
-- Orchestration, reproducibility, and engineering trade-offs
-- Analytics that communicate assumptions and uncertainty
-
-Currently pursuing a Master's in Artificial Intelligence & Data Science at FST Tangier, with a focus on data engineering.
-
----
-
-**Portfolio:** [kyoussefai.github.io](https://kyoussefai.github.io/)
+Before publishing, check mobile navigation, project dialogs and repository links, keyboard focus, theme persistence, reduced motion and A4 print preview.

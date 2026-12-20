@@ -1,106 +1,227 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f6f1">
-  <meta name="description" content="Youssef Khaloufi — Data Engineering and Analytics Engineering. Selected pipeline projects and background. Seeking a 5–6 month PFE internship from February 2027.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Youssef Khaloufi — Data Engineering">
-  <meta property="og:description" content="Batch, streaming and analytical systems. Portfolio of Youssef Khaloufi.">
-  <title>Youssef Khaloufi — Data Engineering</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=yk26">
-  <link rel="stylesheet" href="styles-v13-20261012.css">
-  <script defer src="script-v10-20261012.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" role="progressbar" aria-label="Portfolio section progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-hidden="true"><div id="scroll-progress"></div></div>
-  <header class="site-header sticky top-0 z-50">
-    <div class="wrap nav-wrap flex items-center justify-between">
-      <a href="#top" class="brand brand-logo" aria-label="Youssef Khaloufi — homepage"><img class="brand-lockup" src="assets/yk-logo.svg" alt="" width="260" height="42" decoding="async"></a>
-      <nav aria-label="Main navigation" class="nav-links">
-        <a href="#work">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a>
-      </nav>
-      <a class="header-cv" href="https://kyoussefai.github.io/assets/Youssef_Khaloufi_CV_Data_Engineering_2027.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open latest CV, PDF">CV <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero wrap scene-panel relative" id="top" aria-labelledby="hero-heading">
-      <div class="hero-copy scene-left min-w-0">
-        <p class="eyebrow">DATA ENGINEERING <span class="dim">/</span> TANGIER, MOROCCO</p>
-        <p class="pfe-inline"><span class="pfe-inline-dot" aria-hidden="true"></span>Seeking PFE internship <span class="pfe-separator">·</span> February 2027 <span class="pfe-separator">·</span> 5–6 months</p>
-        <h1 id="hero-heading">Youssef<br><em>Khaloufi<span>.</span></em></h1>
-        <div class="role-line"><span>DATA ENGINEER</span><span class="role-slash" aria-hidden="true">/</span><span>ANALYTICS ENGINEERING</span></div>
-        <p class="hero-description">
-          <span class="intro-line intro-line-one">I'm completing my Master's in Artificial Intelligence &amp; Data Science at FST Tangier,<br class="intro-break"> focusing on data engineering and analytics engineering.</span>
-          <span class="intro-line intro-line-two">The part I enjoy most is turning unpredictable source data into something dependable.<br class="intro-break"> That means handling missing records without guessing,<br class="intro-break"> designing pipelines that can be rerun safely,<br class="intro-break"> and making sure a metric means what we say it means.</span>
-          <span class="intro-line intro-line-three">I've been exploring those challenges through real-time transport analytics,<br class="intro-break"> an ELT data warehouse, and a streaming sentiment pipeline.</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Youssef Khaloufi — Applied AI &amp; Data Science</title>
+    <meta
+      name="description"
+      content="AI and data science master's student at FST Tangier. Explore Youssef Khaloufi’s work in deep learning, probabilistic modeling, optimization and data engineering."
+    />
+    <meta name="theme-color" content="#fafaf6" />
+    <meta
+      property="og:title"
+      content="Youssef Khaloufi — Applied AI &amp; Data Science"
+    />
+    <meta
+      property="og:description"
+      content="From ECG classification to port logistics. Projects and research by Youssef Khaloufi, FST Tangier."
+    />
+    <link rel="canonical" href="https://kyoussefai.github.io/" />
+    <link rel="icon" href="assets/favicon.svg?v=psi" />
+    <link rel="stylesheet" href="portfolio.css" />
+    <script defer src="portfolio.js"></script>
+    <script defer src="sculpture.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img
+            src="assets/yk-logo.svg?v=psi"
+            width="46"
+            height="40"
+            alt=""
+          />Youssef Khaloufi</a
+        >
+        <nav id="nav">
+          <a href="#work">Projects</a><a href="#research">Research</a
+          ><a href="#background">Background</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="tools">
+          <button id="theme" aria-label="Switch to dark theme">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.6"
+              fill="none"
+            >
+              <path d="M21 14A9.3 9.3 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z" />
+            </svg>
+          </button>
+          <a class="btn small" href="cv.html">View CV ↗</a
+          ><button
+            id="menu"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Navigation"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="wrap hero">
+        <div>
+          <div class="availability">
+            <i></i> Available for a six-month PFE internship · Feb 2027
+          </div>
+          <h1>Youssef<br /><em>Khaloufi</em></h1>
+          <p class="role">Applied AI &amp; Data Science</p>
+          <p class="intro">
+            I’m a master’s student at FST Tangier. I build models for signals
+            and transport data, with a particular interest in how they handle
+            uncertainty.
+          </p>
+          <div class="actions">
+            <a class="btn solid" href="#work">Explore projects <span>↓</span></a
+            ><a class="btn" href="#contact">Get in touch <span>↗</span></a>
+          </div>
+        </div>
+        <figure>
+          <canvas
+            id="cloud"
+            tabindex="0"
+            aria-label="Rotating mathematical point cloud. Drag or use arrow keys to rotate."
+          ></canvas>
+          <figcaption>
+            <span id="shapeName" aria-live="polite">Torus knot</span>
+            <div>
+              <button id="prev" aria-label="Previous shape">←</button
+              ><button id="play" aria-label="Pause rotation">Ⅱ</button
+              ><button id="next" aria-label="Next shape">→</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <div class="wrap strip">
+        <span
+          ><svg
+            width="17"
+            height="19"
+            viewBox="0 0 20 22"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5"
+          >
+            <path d="M10 21C8 18 2 13 2 9a8 8 0 1 1 16 0c0 4-6 9-8 12Z" />
+            <circle cx="10" cy="9" r="3" /></svg
+          >Tangier, Morocco</span
+        ><a href="https://github.com/KYoussefAI">GitHub ↗</a
+        ><a href="https://www.linkedin.com/in/khaloufi-youssef">LinkedIn ↗</a
+        ><a href="mailto:youssefkhaloufi43@gmail.com">Email ↗</a>
+      </div>
+      <section class="wrap section" id="work">
+        <div class="heading">
+          <h2>Selected projects</h2>
+          <div id="filters" aria-label="Project filters" role="group"></div>
+        </div>
+        <div class="grid" id="projects"></div>
+        <noscript
+          >Explore my work on
+          <a href="https://github.com/KYoussefAI">GitHub</a> or
+          <a href="cv.html">read my CV</a>.</noscript
+        >
+      </section>
+      <section id="research">
+        <div class="wrap section">
+          <h2>Research in progress</h2>
+          <article>
+            <div>
+              <small>Port logistics · Design phase</small>
+              <h3>BayesTwin</h3>
+            </div>
+            <div>
+              <h4>
+                How quickly can a digital twin adapt when truck arrivals change?
+              </h4>
+              <p>
+                I’m designing a discrete-event simulation of a port gate. My
+                first comparison will test whether updating arrival rates with
+                Bayesian inference improves queue estimates over a fixed-rate
+                model. I’ll then explore fuzzy rules for deciding when to
+                recalibrate.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div>
+              <small>Medical imaging · Research study</small>
+              <h3>EvoBayesMed</h3>
+            </div>
+            <div>
+              <h4>
+                Can synthetic examples help a classifier recognize rare
+                conditions?
+              </h4>
+              <p>
+                On ChestX-ray14, I’m studying whether rare conditions are
+                distinguishable in an encoder’s image representations. I plan to
+                compare class weighting and oversampling with synthetic
+                representations from a Bayesian Flow Network, tracking
+                performance on both rare and common labels.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap section" id="background">
+        <h2>Background</h2>
+        <article>
+          <div>
+            <h3>FST Tangier</h3>
+            <p>Abdelmalek Essaâdi University</p>
+          </div>
+          <div>
+            <p>
+              My statistics degree introduced me to Bayesian networks. In my
+              master’s, I’ve been working with neural networks and building the
+              data pipelines behind them. I learn best by implementing a method
+              and testing where it fails.
+            </p>
+            <dl>
+              <dt>2025 – 2027</dt>
+              <dd>Master’s in Artificial Intelligence &amp; Data Science</dd>
+              <dt>2024 – 2025</dt>
+              <dd>Licence in Statistics &amp; Data Science</dd>
+              <dt>2022 – 2024</dt>
+              <dd>
+                DEUST in Mathematics, Computer Science, Physics &amp; Chemistry
+              </dd>
+              <dt>Languages</dt>
+              <dd>Arabic · English C1 · French B2</dd>
+            </dl>
+            <a class="textlink" href="cv.html">View full CV ↗</a>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap section">
+        <h2>Get in touch</h2>
+        <p>
+          I’m looking for a six-month AI internship starting in February 2027.
         </p>
-        <div class="hero-actions flex flex-wrap items-center gap-4" aria-label="Primary portfolio actions">
-          <a class="primary-link hero-cv-button" href="https://kyoussefai.github.io/assets/Youssef_Khaloufi_CV_Data_Engineering_2027.pdf" target="_blank" rel="noopener noreferrer">Download my CV <span aria-hidden="true">↗</span></a>
-          <a href="#work" class="secondary-link">View projects <span aria-hidden="true">↘</span></a>
-          <a class="under-link" href="https://www.linkedin.com/in/khaloufi-youssef" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <div class="actions">
+          <a href="mailto:youssefkhaloufi43@gmail.com"
+            >youssefkhaloufi43@gmail.com ↗</a
+          ><button id="copy">Copy email</button>
         </div>
-
-
-      </div>
-      <aside class="hero-visual scene-right relative overflow-hidden" aria-label="Featured project architecture illustration">
-        <div class="visual-top"><span><i class="live-dot" aria-hidden="true"></i> FEATURED SYSTEM</span><span>PROJECT / 001</span></div>
-        <div class="hero-visual-title"><div><p>RECENT ENGINEERING WORK</p><h2>Mobility<br>Control Tower</h2></div><span class="visual-number" aria-hidden="true">01</span></div>
-        <p class="visual-intro">GTFS &amp; real-time transport analytics with traceable observations and explicit uncertainty.</p>
-        <div class="system-architecture" aria-label="GTFS and GTFS-Realtime data flowing through validation into dbt and DuckDB">
-          <div class="sys-sources"><div class="sys-box"><span>INPUT A</span><strong>GTFS static</strong><small>timetables</small></div><div class="sys-box"><span>INPUT B</span><strong>GTFS-RT</strong><small>observations</small></div></div>
-          <div class="stream-path" aria-hidden="true"><svg viewBox="0 0 440 56" preserveAspectRatio="none"><path class="stream-base" d="M110 0V22H220V54M330 0V22H220" /><path class="stream-beam" d="M110 0V22H220V54M330 0V22H220" /></svg><span class="moving-signal"></span></div>
-          <div class="sys-box sys-long"><span>PROCESS / VALIDATE</span><strong>Raw → Silver</strong><small>preservation · canonical types · quality checks</small></div>
-          <div class="vertical-line" aria-hidden="true"><span></span></div>
-          <div class="sys-box sys-long sys-accent"><span>ANALYZE / SERVE</span><strong>dbt → DuckDB</strong><small>models · tests · reliability metrics</small></div>
-        </div>
-        <div class="visual-bottom"><div><strong>17</strong><span>dbt models</span></div><div><strong>02</strong><span>Airflow DAGs</span></div><a href="https://github.com/KYoussefAI/Mobility_Control_Tower" target="_blank" rel="noopener noreferrer">CASE STUDY ↗</a></div>
-      </aside>
-      <div class="hero-foot"><span>PORTFOLIO / 2026</span><span class="scroll-hint">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
-    </section>
-
-    <section id="work" class="work-section scene-panel" aria-labelledby="work-heading">
-      <div class="wrap work-layout grid">
-        <div class="work-intro scene-left" data-reveal>
-          <p class="eyebrow">01 / SELECTED WORK</p>
-          <h2 id="work-heading">Selected<br><span>engineering work.</span></h2>
-          <p>Three projects spanning transport analytics, environmental ELT and streaming machine learning.</p>
-          <p class="work-small">Built around real data sources, documented design choices and dependable analytical outputs.</p>
-          <div class="index-marker"><span class="line"></span><span>03 PROJECTS</span></div>
-        </div>
-        <div class="project-stack scene-right grid min-w-0" aria-label="Three selected engineering projects">
-          <article class="project-card" data-reveal>
-            <div class="project-id"><span>01</span><span>TRANSPORT / ANALYTICS</span></div>
-            <div class="project-main flex justify-between gap-5"><div><h3>Mobility Control Tower</h3><p>GTFS and GTFS-Realtime pipelines, tested dbt marts and service reliability metrics that distinguish missing data from observed events.</p></div><a class="project-arrow" href="https://github.com/KYoussefAI/Mobility_Control_Tower" target="_blank" rel="noopener noreferrer" aria-label="View Mobility Control Tower on GitHub">↗</a></div>
-            <div class="project-tags flex flex-wrap items-center"><span>Python</span><span>Airflow</span><span>dbt</span><span>DuckDB</span><strong>PUBLIC REPOSITORY</strong></div>
-          </article>
-          <article class="project-card elt-card" data-reveal>
-            <div class="project-id"><span>02</span><span>ELT / DATA WAREHOUSING</span></div>
-            <div class="project-main flex justify-between gap-5"><div><h3>HydroWatch</h3><p>ELT pipeline for USGS hydrological data, with resilient Python ingestion, replayable RAW storage and dbt transformations in PostgreSQL. Star-schema modeling, idempotent incremental loads, SCD Type 2 history, quality checks and analytical marts.</p></div></div>
-            <div class="project-tags flex flex-wrap items-center"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>Docker</span></div>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-id"><span>03</span><span>STREAMING / MACHINE LEARNING</span></div>
-            <div class="project-main flex justify-between gap-5"><div><h3>Amazon Reviews Pipeline</h3><p>Sentiment model evaluation combined with Kafka events, Spark Structured Streaming inference, MongoDB persistence and analytical dashboards.</p></div><a class="project-arrow" href="https://github.com/KYoussefAI/amazon-reviews-streaming-pipeline" target="_blank" rel="noopener noreferrer" aria-label="View Amazon Reviews Streaming Pipeline on GitHub">↗</a></div>
-            <div class="project-tags flex flex-wrap items-center"><span>PySpark</span><span>Kafka</span><span>MongoDB</span><span>Flask</span><strong>PUBLIC REPOSITORY</strong></div>
-          </article>
+        <div class="strip">
+          <span>© Youssef Khaloufi</span
+          ><a href="https://github.com/KYoussefAI">GitHub ↗</a
+          ><a href="https://www.linkedin.com/in/khaloufi-youssef">LinkedIn ↗</a
+          ><a href="#top">Back to top ↑</a>
         </div>
       </div>
-    </section>
-
-    <section class="about-section wrap scene-panel" id="background" aria-labelledby="background-heading">
-      <div class="about-lede scene-left" data-reveal><p class="eyebrow">02 / BACKGROUND</p><h2 id="background-heading">The person<br>behind the pipeline.</h2><p>I work across the boundary between raw data and reliable decisions: defining the grain, preserving inputs, testing assumptions and making systems repeatable.</p><a href="https://kyoussefai.github.io/assets/Youssef_Khaloufi_CV_Data_Engineering_2027.pdf" target="_blank" rel="noopener noreferrer" class="under-link">Read my CV ↗</a></div>
-      <div class="timeline scene-right" data-reveal>
-        <div class="timeline-item"><span>2026</span><div><strong>Data Engineering Intern</strong><small>FST Tangier · Mobility Control Tower</small></div></div>
-        <div class="timeline-item"><span>2025—2027</span><div><strong>MST — Artificial Intelligence &amp; Data Science</strong><small>FST Tangier</small></div></div>
-        <div class="timeline-item"><span>2024—2025</span><div><strong>LST — Statistics &amp; Data Science</strong><small>FST Tangier</small></div></div>
-        <div class="timeline-item"><span>LANGUAGES</span><div><strong>Arabic · English C1 · French B2</strong></div></div>
-      </div>
-    </section>
-    <section class="contact-section scene-panel" id="contact"><div class="wrap contact-layout grid" data-reveal><div><p class="eyebrow">03 / CONTACT</p><h2>Let's talk<br>engineering.</h2></div><div><p>Interested in my projects, technical approach or working together? I’d be glad to have a conversation.</p><a class="contact-button" href="mailto:youssefkhaloufi43@gmail.com">Email me <span aria-hidden="true">↗</span></a></div></div></section>
-  </main>
-  <footer class="wrap footer"><span>© <span id="year">2026</span> YOUSSEF KHALOUFI</span><span>BUILT AROUND THE WORK.</span><a href="#top">BACK TO TOP ↑</a></footer>
-</body>
+    </footer>
+    <dialog aria-labelledby="detailTitle">
+      <button id="close" aria-label="Close project">×</button>
+      <div id="detail"></div>
+    </dialog>
+  </body>
 </html>
