@@ -18,13 +18,15 @@
       content="From ECG classification to port logistics. Projects and research by Youssef Khaloufi, FST Tangier."
     />
     <link rel="canonical" href="https://kyoussefai.github.io/" />
-    <script defer src="fr.js"></script>
+    <script defer src="fr.js?v=4"></script>
     <script defer src="controls.js"></script>
     <link rel="icon" href="assets/favicon.svg?v=psi" />
     <link rel="stylesheet" href="portfolio.css?v=2" />
     <script defer src="portfolio.js?v=3"></script>
     <script defer src="sculpture.js?v=3"></script>
     <link rel="stylesheet" href="controls.css" />
+    <link rel="stylesheet" href="journey.css" />
+    <script defer src="journey.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -206,36 +208,76 @@
         >
       </section>
       <section class="wrap section" id="background">
-        <h2>Background</h2>
-        <article>
+        <div class="journey-heading">
+          <h2>Background</h2>
           <div>
-            <h3>FST Tangier</h3>
-            <p>Abdelmalek Essaâdi University</p>
+            <strong>FST Tangier</strong
+            ><span>Abdelmalek Essaâdi University</span>
           </div>
+        </div>
+        <div class="journey">
+          <div class="milestones">
+            <button type="button" aria-pressed="true" aria-controls="chapter">
+              <small>2025 – 2027</small
+              ><strong
+                >Master’s in Artificial Intelligence &amp; Data Science</strong
+              >
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="chapter">
+              <small>2024 – 2025</small
+              ><strong>Licence in Statistics &amp; Data Science</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="chapter">
+              <small>2022 – 2024</small
+              ><strong
+                >DEUST in Mathematics, Computer Science, Physics &amp;
+                Chemistry</strong
+              >
+            </button>
+          </div>
+          <div class="story">
+            <div class="visual">
+              <svg id="pathArt" viewBox="0 0 600 240" aria-hidden="true"></svg>
+              <button id="freeze" type="button" aria-label="Pause animation">
+                Ⅱ
+              </button>
+            </div>
+            <div id="chapter" aria-live="polite">
+              <div>
+                <h3>From signals to images</h3>
+                <p>
+                  With CardioScan, I learned to read an ECG as a sequence. Now
+                  I’m exploring what happens when a neural network has to fill
+                  in missing parts of an X-ray. A good average score can still
+                  hide mistakes along the edges.
+                </p>
+              </div>
+              <div hidden>
+                <h3>One observation changes the picture</h3>
+                <p>
+                  My first Bayesian network got me hooked. I could change one
+                  observation and watch probabilities shift across a graph. That
+                  became the subject of my undergraduate thesis.
+                </p>
+              </div>
+              <div hidden>
+                <h3>My first experiments in code</h3>
+                <p>
+                  I started with mathematics, computer science, physics and
+                  chemistry. What I liked most was taking a formula from class,
+                  turning it into code and seeing how the result changed when I
+                  moved one parameter.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-foot">
           <div>
-            <p>
-              I first got hooked on Bayesian networks during my statistics
-              degree. I liked that I could draw a handful of connections, change
-              one observation, and watch the probabilities shift. That curiosity
-              has taken me from ECG signals to questions about traffic at a port
-              gate. I’m looking for a team where I can learn from other people’s
-              experiments and contribute my own.
-            </p>
-            <dl>
-              <dt>2025 – 2027</dt>
-              <dd>Master’s in Artificial Intelligence &amp; Data Science</dd>
-              <dt>2024 – 2025</dt>
-              <dd>Licence in Statistics &amp; Data Science</dd>
-              <dt>2022 – 2024</dt>
-              <dd>
-                DEUST in Mathematics, Computer Science, Physics &amp; Chemistry
-              </dd>
-              <dt>Languages</dt>
-              <dd>Arabic · English C1 · French B2</dd>
-            </dl>
-            <a class="textlink" href="cv.html">View full CV ↗</a>
+            <small>Languages</small><span>Arabic · English C1 · French B2</span>
           </div>
-        </article>
+          <a class="btn" href="cv.html">View full CV ↗</a>
+        </div>
       </section>
     </main>
     <footer id="contact">

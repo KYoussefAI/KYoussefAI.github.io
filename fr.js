@@ -201,3 +201,16 @@ const casesFR = {
     "Le pipeline construit les dimensions et les tables de faits dans SQLite et produit un rapport de qualité des données.",
   ],
 };
+Object.assign(french, {
+  "From signals to images": "Des signaux aux images",
+  "With CardioScan, I learned to read an ECG as a sequence. Now I’m exploring what happens when a neural network has to fill in missing parts of an X-ray. A good average score can still hide mistakes along the edges.":
+    "Avec CardioScan, j’ai appris à lire un ECG comme une suite de mesures. Aujourd’hui, j’explore la reconstruction de zones manquantes sur des radiographies. Même avec un bon score moyen, le modèle peut se tromper sur les contours.",
+  "One observation changes the picture": "Une observation peut tout changer",
+  "My first Bayesian network got me hooked. I could change one observation and watch probabilities shift across a graph. That became the subject of my undergraduate thesis.":
+    "Mon premier réseau bayésien m’a fasciné. Il suffisait de modifier une observation pour voir les probabilités évoluer dans le graphe. J’en ai fait le sujet de mon projet de fin de licence.",
+  "My first experiments in code": "Mes premières expériences en code",
+  "I started with mathematics, computer science, physics and chemistry. What I liked most was taking a formula from class, turning it into code and seeing how the result changed when I moved one parameter.":
+    "J’ai commencé par les mathématiques, l’informatique, la physique et la chimie. Ce que j’aimais le plus, c’était traduire une formule du cours en code, puis faire varier un paramètre pour voir ce qui changeait.",
+  "Pause animation": "Suspendre l’animation",
+  "Play animation": "Relancer l’animation",
+});

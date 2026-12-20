@@ -1,0 +1,211 @@
+.journey-heading,
+.journey-foot,
+.journey-foot div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.journey-heading div {
+  display: grid;
+  text-align: right;
+}
+.journey-heading strong {
+  font:
+    26px Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.journey-heading span,
+.journey-foot span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.journey {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 6%;
+  align-items: center;
+  margin: 40px 0 30px;
+}
+.milestones {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding-left: 34px;
+}
+.milestones:before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: calc(24px + 0.6em);
+  bottom: 21%;
+  width: 1px;
+  background: var(--line);
+}
+.milestones button {
+  position: relative;
+  text-align: left;
+  padding: 20px 44px 22px 22px;
+  border-radius: 14px;
+  transition: background 0.25s;
+  color: var(--muted);
+  text-decoration: none;
+}
+.milestones button:before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 26px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  background: var(--paper);
+  transition: box-shadow 0.3s;
+}
+.milestones button:after {
+  content: "↗";
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  font-size: 20px;
+}
+.milestones button:hover,
+.milestones button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--wash);
+}
+.milestones button[aria-pressed="true"]:before {
+  background: var(--green);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 16%, transparent);
+}
+.milestones button[aria-pressed="true"]:after {
+  content: "→";
+  color: var(--green);
+}
+.milestones strong {
+  display: block;
+  font:
+    normal clamp(21px, 1.95vw, 30px)/1.14 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin-top: 6px;
+}
+.story {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #082c26;
+  color: #f6f8ed;
+  border: 1px solid #326055;
+}
+.visual {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 70%, #1b5947, transparent 70%),
+    radial-gradient(#c6ffe71c 0.8px, transparent 1px) 0 0/15px 15px;
+}
+#pathArt {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.5;
+}
+#freeze {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 37px;
+  height: 37px;
+  background: #072721d6;
+  border: 1px solid #ffffff4a;
+  color: #fff;
+  border-radius: 50%;
+  text-decoration: none;
+}
+#chapter {
+  padding: 14px clamp(22px, 3vw, 42px) 32px;
+  min-height: 224px;
+}
+#chapter h3 {
+  font-size: clamp(28px, 2.4vw, 38px);
+  line-height: 1.1;
+}
+#chapter p {
+  color: #d1e4d9;
+  font-size: 16px;
+}
+.journey-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+@media (max-width: 900px) {
+  .journey {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .milestones {
+    gap: 0;
+  }
+  .milestones button {
+    padding: 12px 38px 12px 14px;
+  }
+  .milestones strong {
+    font-size: 19px;
+    margin-top: 2px;
+  }
+  .milestones button:before {
+    top: 18px;
+  }
+  .milestones:before {
+    top: 24px;
+  }
+  #chapter {
+    min-height: 0;
+  }
+}
+@media (max-width: 600px) {
+  .journey-heading div {
+    text-align: left;
+    width: 100%;
+  }
+  .journey-heading strong {
+    font-size: 22px;
+  }
+  #chapter p {
+    font-size: 15px;
+  }
+  #freeze {
+    right: 6px;
+    top: 6px;
+    width: 30px;
+    height: 30px;
+  }
+  .journey-foot div {
+    gap: 6px;
+    align-items: start;
+    flex-direction: column;
+  }
+}
+.milestones:before {
+  display: none;
+}
+.milestones button:not(:last-child):before {
+  z-index: 1;
+}
+.milestones button:not(:last-child) small:before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: -28px;
+  height: calc(100% + 10px);
+  background: var(--line);
+  width: 1px;
+}
+@media (max-width: 900px) {
+  .milestones button:not(:last-child) small:before {
+    top: 24px;
+    height: 100%;
+  }
+}
