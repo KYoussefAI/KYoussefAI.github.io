@@ -55,6 +55,60 @@ const projects = [
     "The offline ensemble reached 0.702 macro F1 on the test split. Streaming inference loads a separate single-model pipeline and writes predictions to MongoDB.",
     "PySpark · Kafka · MLlib · MongoDB",
   ],
+  [
+    "Silhouette Search",
+    "Computer vision",
+    "CBIR-Formes",
+    "Can the outline of an object tell you as much as its skeleton? I compared three ways of searching a collection of 180 silhouettes.",
+    "I used nine shape descriptors and seven skeleton features. Each search ranks the other images by Euclidean distance after normalizing the features.",
+    "I evaluated outlines, skeletons and the combined representation using precision, recall and mean average precision. A query needs at least one other image from the same class to count.",
+    "Python · NumPy · Image retrieval",
+  ],
+  [
+    "Moroccan Road Code",
+    "NLP",
+    "devoir_NLP_code_route",
+    "A student prototype that searches Morocco’s road code for passages relevant to a question in Arabic.",
+    "The notebook cleans Arabic text, groups passages with TF-IDF and K-means, then uses multilingual sentence embeddings and a FAISS index to find relevant passages.",
+    "The useful part for me was being able to inspect the retrieved text before judging a generated answer. This is an academic retrieval experiment, not a legal service.",
+    "PyArabic · FAISS · Sentence Transformers · Gradio",
+  ],
+  [
+    "SantéScope",
+    "Statistics",
+    "santescope",
+    "I explored differences in stroke hospitalizations across 100 French departments using published age- and sex-standardized rates.",
+    "I compared annual rates by age and sex with a separate set of standardized departmental rates for 2021–2023. The analysis uses public data from Santé publique France.",
+    "I mapped the differences and kept missing values separate from zeros. The median across departments gives equal weight to every department, so it answers a different question from a national rate.",
+    "R · Python · Descriptive statistics",
+  ],
+  [
+    "IoT Fire Detection",
+    "Applied ML",
+    "iot-fire-detection-ai",
+    "A team project connecting simulated sensors to a risk classifier, an alert system and a dashboard.",
+    "Our simulator sends temperature, smoke, gas and humidity readings over MQTT. Node-RED calls a random forest classifier to distinguish normal, suspicious and dangerous scenarios.",
+    "We traced the simulated readings through to ThingsBoard and checked the virtual alarm for each scenario. The demonstration used simulated sensors throughout.",
+    "Team project · MQTT · Node-RED · scikit-learn",
+  ],
+  [
+    "Job Market France",
+    "Data engineering",
+    "job-data-pipeline-france",
+    "I wanted to see how demand for data jobs changes over time, so I built a pipeline for French job listings.",
+    "The pipeline extracts roles, companies, locations and salary ranges from Adzuna listings. Dated Parquet files keep each collection separate before loading into PostgreSQL.",
+    "I kept the posting date and collection timestamp separate. A job advertised last week can appear for the first time in today’s collection.",
+    "Python · pandas · Parquet · PostgreSQL",
+  ],
+  [
+    "Olist Analytics",
+    "Data engineering",
+    "olist-data-warehouse-bi-v2",
+    "A warehouse for exploring order fulfillment, reviews and marketing lead conversion in Brazilian e-commerce.",
+    "I modeled orders and lead conversions separately. I summarized payments and reviews before joining them to orders to avoid counting the same order multiple times.",
+    "The pipeline builds dimensions and fact tables in SQLite and writes a quality report alongside the data.",
+    "Python · SQL · SQLite · Dimensional modeling",
+  ],
 ];
 const theme = $("#theme");
 function setTheme(dark) {
@@ -130,19 +184,33 @@ modal.onclick = (e) => {
       modal.close();
   }
 };
+const order = [0, 1, 6, 3, 7, 2, 8, 4, 9, 5, 10, 11];
+const more = $("#more");
+let expanded = false;
 function render(filter) {
   const grid = $("#projects");
   grid.replaceChildren();
-  projects.forEach(([name, category, repo, summary], i) => {
-    if (
-      filter !== "All" &&
-      filter !== category &&
-      !(
-        filter === "AI & ML" &&
-        ["Deep learning", "NLP", "Probabilistic AI"].includes(category)
-      )
-    )
-      return;
+  more.hidden = filter !== "All";
+  more.textContent = expanded
+    ? "Show fewer projects ↑"
+    : "Show all " + projects.length + " projects ↓";
+  more.setAttribute("aria-expanded", expanded);
+  const visible = order.filter((i) => {
+    const category = projects[i][1];
+    if (filter === "All") return true;
+    if (filter === "AI & ML")
+      return [
+        "Deep learning",
+        "NLP",
+        "Probabilistic AI",
+        "Applied ML",
+        "Computer vision",
+      ].includes(category);
+    return filter === category;
+  });
+  if (!expanded && filter === "All") visible.length = 6;
+  visible.forEach((i) => {
+    const [name, category, repo, summary] = projects[i];
     const card = document.createElement("button");
     card.className = "card";
     card.setAttribute("aria-haspopup", "dialog");
@@ -159,13 +227,26 @@ function render(filter) {
     draw(card.firstChild, i);
   });
 }
-for (const name of ["All", "AI & ML", "Optimization", "Data engineering"]) {
+more.onclick = () => {
+  expanded = !expanded;
+  render("All");
+  if (expanded) $("#projects").children[6].focus();
+  else $("#work").scrollIntoView();
+};
+for (const name of [
+  "All",
+  "AI & ML",
+  "Optimization",
+  "Statistics",
+  "Data engineering",
+]) {
   const button = document.createElement("button");
   button.textContent = name;
   button.setAttribute("aria-pressed", name === "All");
   button.onclick = () => {
     for (const b of $("#filters").children)
       b.setAttribute("aria-pressed", b === button);
+    expanded = false;
     render(name);
   };
   $("#filters").append(button);
@@ -205,7 +286,106 @@ function draw(canvas, index) {
   const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
   for (let x = 0; x < 600; x += 15)
     for (let y = 10; y < 200; y += 15) dot([x, y], 0.8, 0.2);
-  if (index === 0 || index === 2) {
+  if (index === 6) {
+    for (let k = 0; k < 3; k++) {
+      const x = 140 + 160 * k;
+      for (let j = 0; j < 7; j++)
+        line(
+          range(241, (i) => {
+            const t = (i * Math.PI) / 120,
+              r = (59 - j * 4) * (1 + 0.19 * Math.cos(5 * t + k * 0.45));
+            return [x + r * Math.sin(t), 100 + r * Math.cos(t)];
+          }),
+          1 - j * 0.12,
+          1.6,
+        );
+    }
+  } else if (index === 7) {
+    for (let i = 0; i < 7; i++)
+      for (let j = 0; j < 9; j++) {
+        const x = 100 + j * 46,
+          y = 39 + i * 20;
+        line(
+          [
+            [x, y],
+            [x + 14 + ((i * 7 + j * 19) % 26), y],
+          ],
+          i === 2 || i === 5 ? 0.9 : 0.2,
+          6,
+        );
+      }
+  } else if (index === 8) {
+    const x = (v) => 60 + (v - 170) * 2.1;
+    line(
+      [
+        [x(187.41), 100],
+        [x(383.76), 100],
+      ],
+      0.75,
+      2,
+    );
+    for (const n of [187.41, 383.76])
+      line(
+        [
+          [x(n), 80],
+          [x(n), 120],
+        ],
+        1,
+        2,
+      );
+    c.globalAlpha = 0.25;
+    c.fillRect(x(215.67), 52, x(237.93) - x(215.67), 96);
+    line(
+      [
+        [x(224.43), 52],
+        [x(224.43), 148],
+      ],
+      1,
+      4,
+    );
+  } else if (index === 9) {
+    for (let k = 0; k < 4; k++)
+      line(
+        range(601, (x) => [
+          x,
+          43 +
+            38 * k +
+            Math.sin(x * 0.045 + k) * 6 +
+            Math.sin(x * 0.13) * 2 -
+            20 * Math.exp(-(((x - 390 - k * 12) / 26) ** 2)),
+        ]),
+        0.45 + k * 0.16,
+        2,
+      );
+  } else if (index === 10) {
+    for (let i = 0; i < 40; i++) {
+      const x = 65 + 12 * i;
+      line(
+        [
+          [x, 160],
+          [x, 123 - 1.8 * i + 21 * Math.sin(i * 0.6) + 10 * Math.cos(i * 2.1)],
+        ],
+        0.4 + i * 0.014,
+        7,
+      );
+    }
+  } else if (index === 11) {
+    for (let x of [110, 205, 395, 490])
+      for (let y of [52, 148]) {
+        line(
+          [
+            [300, 100],
+            [x, 100],
+            [x, y],
+          ],
+          0.3,
+        );
+        c.globalAlpha = 0.78;
+        c.strokeRect(x - 25, y - 17, 50, 34);
+      }
+    c.globalAlpha = 1;
+    c.fillRect(261, 72, 78, 56);
+  } else if (index === 0 || index === 2) {
     for (let l = -7; l <= 7; l++) {
       line(
         range(601, (x) => {

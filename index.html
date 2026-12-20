@@ -19,8 +19,8 @@
     />
     <link rel="canonical" href="https://kyoussefai.github.io/" />
     <link rel="icon" href="assets/favicon.svg?v=psi" />
-    <link rel="stylesheet" href="portfolio.css" />
-    <script defer src="portfolio.js"></script>
+    <link rel="stylesheet" href="portfolio.css?v=2" />
+    <script defer src="portfolio.js?v=2"></script>
     <script defer src="sculpture.js"></script>
   </head>
   <body id="top">
@@ -36,7 +36,7 @@
           />Youssef Khaloufi</a
         >
         <nav id="nav">
-          <a href="#work">Projects</a><a href="#research">Research</a
+          <a href="#research">Current work</a><a href="#work">Projects</a
           ><a href="#background">Background</a><a href="#contact">Contact</a>
         </nav>
         <div class="tools">
@@ -71,15 +71,16 @@
             <i></i> Available for a six-month PFE internship · Feb 2027
           </div>
           <h1>Youssef<br /><em>Khaloufi</em></h1>
-          <p class="role">Applied AI &amp; Data Science</p>
+          <p class="role">AI &amp; Data Science student</p>
           <p class="intro">
-            I’m a master’s student at FST Tangier. I build models for signals
-            and transport data, with a particular interest in how they handle
-            uncertainty.
+            I’m in the final year of my master’s at FST Tangier. I love taking
+            an idea from class or a paper and seeing what happens when I try it
+            myself. I’d like to work in applied AI research, and I’m looking for
+            a team that will challenge how I think and help me grow.
           </p>
           <div class="actions">
             <a class="btn solid" href="#work">Explore projects <span>↓</span></a
-            ><a class="btn" href="#contact">Get in touch <span>↗</span></a>
+            ><a class="btn" href="#research">Current work <span>↓</span></a>
           </div>
         </div>
         <figure>
@@ -115,59 +116,72 @@
         ><a href="https://www.linkedin.com/in/khaloufi-youssef">LinkedIn ↗</a
         ><a href="mailto:youssefkhaloufi43@gmail.com">Email ↗</a>
       </div>
+      <section id="research" class="wrap section">
+        <h2>What I’m working on</h2>
+        <div class="studies">
+          <article>
+            <small>Port logistics · In design</small>
+            <h3>BayesTwin</h3>
+            <h4>Is the queue getting longer, or is the sensor wrong?</h4>
+            <p>
+              I’m designing a digital twin of a port checkpoint. When a queue
+              suddenly grows, I want to know whether more trucks arrived,
+              service slowed down, or a sensor sent a bad reading.
+            </p>
+            <details>
+              <summary>My experiment plan</summary>
+              <p>
+                I’ll simulate arrivals and service times, then introduce delays
+                and missing readings. My question is whether Bayesian inference
+                and fuzzy rules can help the twin respond quickly to real
+                changes without reacting to every noisy observation. I’ll
+                compare its queue estimates and recovery time with simpler
+                update rules.
+              </p>
+            </details>
+          </article>
+          <article>
+            <small>Medical imaging · In progress</small>
+            <h3>EvoBayesMed</h3>
+            <h4>What can a model learn from just 227 examples?</h4>
+            <p>
+              When I checked the 112,120 X-rays in ChestX-ray14, I found only
+              227 images labeled hernia. Giving those images more weight still
+              leaves the model seeing the same examples. That’s what got me
+              interested in synthetic data.
+            </p>
+            <details>
+              <summary>My experiment plan</summary>
+              <p>
+                First I want to see whether the image encoder preserves enough
+                information about rare conditions. Then I’ll compare
+                oversampling with a Bayesian Flow Network that generates new
+                feature vectors. I’ll evaluate on real patients held out from
+                training and track what happens to common conditions too.
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
       <section class="wrap section" id="work">
         <div class="heading">
           <h2>Selected projects</h2>
           <div id="filters" aria-label="Project filters" role="group"></div>
         </div>
         <div class="grid" id="projects"></div>
+        <button
+          class="btn"
+          id="more"
+          aria-controls="projects"
+          aria-expanded="false"
+        >
+          Show all 12 projects ↓
+        </button>
         <noscript
           >Explore my work on
           <a href="https://github.com/KYoussefAI">GitHub</a> or
           <a href="cv.html">read my CV</a>.</noscript
         >
-      </section>
-      <section id="research">
-        <div class="wrap section">
-          <h2>Research in progress</h2>
-          <article>
-            <div>
-              <small>Port logistics · Design phase</small>
-              <h3>BayesTwin</h3>
-            </div>
-            <div>
-              <h4>
-                How quickly can a digital twin adapt when truck arrivals change?
-              </h4>
-              <p>
-                I’m designing a discrete-event simulation of a port gate. My
-                first comparison will test whether updating arrival rates with
-                Bayesian inference improves queue estimates over a fixed-rate
-                model. I’ll then explore fuzzy rules for deciding when to
-                recalibrate.
-              </p>
-            </div>
-          </article>
-          <article>
-            <div>
-              <small>Medical imaging · Research study</small>
-              <h3>EvoBayesMed</h3>
-            </div>
-            <div>
-              <h4>
-                Can synthetic examples help a classifier recognize rare
-                conditions?
-              </h4>
-              <p>
-                On ChestX-ray14, I’m studying whether rare conditions are
-                distinguishable in an encoder’s image representations. I plan to
-                compare class weighting and oversampling with synthetic
-                representations from a Bayesian Flow Network, tracking
-                performance on both rare and common labels.
-              </p>
-            </div>
-          </article>
-        </div>
       </section>
       <section class="wrap section" id="background">
         <h2>Background</h2>
@@ -178,10 +192,12 @@
           </div>
           <div>
             <p>
-              My statistics degree introduced me to Bayesian networks. In my
-              master’s, I’ve been working with neural networks and building the
-              data pipelines behind them. I learn best by implementing a method
-              and testing where it fails.
+              I first got hooked on Bayesian networks during my statistics
+              degree. I liked that I could draw a handful of connections, change
+              one observation, and watch the probabilities shift. That curiosity
+              has taken me from ECG signals to questions about traffic at a port
+              gate. I’m looking for a team where I can learn from other people’s
+              experiments and contribute my own.
             </p>
             <dl>
               <dt>2025 – 2027</dt>

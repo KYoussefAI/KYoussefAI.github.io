@@ -586,3 +586,75 @@ body:has(dialog[open]) {
     font-size: 11px;
   }
 }
+#research {
+  background: none;
+  padding-bottom: 0;
+}
+.studies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+  align-items: start;
+}
+.studies article {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--wash);
+  padding: clamp(23px, 3vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  gap: 0;
+}
+.studies h3 {
+  font-size: clamp(38px, 3.65vw, 56px);
+  margin: 12px 0 25px;
+}
+.studies h4 {
+  font-size: 20px;
+  letter-spacing: -0.35px;
+}
+.studies details {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.studies summary {
+  cursor: pointer;
+  color: var(--green);
+  list-style: none;
+  font-weight: 500;
+}
+.studies summary::-webkit-details-marker {
+  display: none;
+}
+.studies summary:after {
+  content: "+";
+  float: right;
+  font-size: 20px;
+  line-height: 1;
+}
+.studies details[open] summary:after {
+  content: "−";
+}
+.studies details p {
+  padding-top: 12px;
+}
+#more {
+  margin: 32px auto 0;
+}
+#more[hidden] {
+  display: none;
+}
+.card {
+  scroll-margin-top: 24px;
+}
+#background {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 800px) {
+  .studies {
+    grid-template-columns: 1fr;
+  }
+}
